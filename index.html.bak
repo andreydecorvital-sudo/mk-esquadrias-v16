@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MK Consultoria — esquadrias de alumínio e vidro</title>
+<meta name="description" content="Esquadrias de alumínio e vidro sob medida: linhas de correr, maximar, pele de vidro e soluções acústicas. Projeto, medição e instalação.">
+<meta property="og:title" content="MK Consultoria — esquadrias de alumínio e vidro">
+<meta property="og:image" content="img/v9/real/65-wide-1280.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1F37; --navy-deep:#071628; --paper:#F7F8F9; --white:#fff;
+  --silver:#AEB8C4; --ink:#0F1C2B; --muted:#5C6F84; --line:#DBE1E7;
+  --fs-13:13px; --fs-15:15px; --fs-16:16px; --fs-18:18px; --fs-28:28px;
+  --fs-h1:clamp(32px,4.6vw,52px);
+  --wrap:1280px; --gutter:clamp(20px,5vw,64px); --section:clamp(64px,9vw,128px);
+  --light:100deg;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--navy);color:#fff;font:400 var(--fs-16)/1.6 Archivo,system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.03em;line-height:1.04}
+h1{font-size:var(--fs-h1)}
+h2{font-size:var(--fs-28);letter-spacing:-.02em}
+h3{font-size:var(--fs-18);letter-spacing:-.01em;line-height:1.25}
+p{margin:0}
+.wrap{width:min(100% - 2*var(--gutter),var(--wrap));margin-inline:auto}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:var(--fs-13);letter-spacing:.04em;color:var(--silver)}
+
+/* matéria: fio de alumínio, luz a 100° */
+.edge{height:1px;border:0;margin:0;background:linear-gradient(var(--light),
+  rgba(255,255,255,0) 0%,rgba(255,255,255,.10) 16%,rgba(255,255,255,.52) 50%,
+  rgba(255,255,255,.10) 84%,rgba(255,255,255,0) 100%)}
+.edge--dark{background:linear-gradient(var(--light),
+  rgba(15,28,43,0) 0%,rgba(15,28,43,.08) 16%,rgba(15,28,43,.28) 50%,
+  rgba(15,28,43,.08) 84%,rgba(15,28,43,0) 100%)}
+.glass{background:rgb(255 255 255 / .06);backdrop-filter:blur(14px) saturate(1.1);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1);border:1px solid rgb(255 255 255 / .14)}
+
+/* chrome */
+header{position:sticky;top:0;z-index:50;background:rgb(10 31 55 / .82);
+  backdrop-filter:blur(12px) saturate(1.05);-webkit-backdrop-filter:blur(12px) saturate(1.05)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mk{height:30px;width:auto;display:block;flex:none}
+.brandtx{display:grid;gap:3px;line-height:1}
+.brandtx b{font-weight:500;font-size:14px;letter-spacing:.02em}
+.brandtx span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--silver)}
+@media (max-width:560px){.brandtx span{display:none}.mk{height:26px}}
+nav{display:flex;gap:28px}
+nav a{font-size:var(--fs-15);color:rgb(255 255 255 / .78);text-decoration:none;padding:6px 0;
+  border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover,nav a:focus-visible{color:#fff;border-color:rgb(255 255 255 / .5)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;
+  padding:0 22px;border-radius:2px;font-size:var(--fs-15);font-weight:500;text-decoration:none;
+  border:1px solid rgb(255 255 255 / .3);background:rgb(255 255 255 / .08);color:#fff;
+  transition:background .2s,border-color .2s,transform .15s;cursor:pointer}
+.btn:hover{background:rgb(255 255 255 / .16);border-color:rgb(255 255 255 / .55)}
+.btn--solid{background:#fff;color:var(--navy);border-color:#fff}
+.btn--solid:hover{background:#EDF1F5;border-color:#EDF1F5}
+:focus-visible{outline:2px solid #9FC4E8;outline-offset:3px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:16px;top:16px;z-index:99;background:#fff;color:var(--navy);padding:10px 16px}
+
+/* hero */
+.hero{position:relative;min-height:min(88svh,760px);display:flex;align-items:flex-end;
+  padding-bottom:clamp(40px,6vw,72px);isolation:isolate;overflow:hidden}
+.mat{position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(120% 90% at 88% 6%,rgba(159,196,232,.20),rgba(159,196,232,0) 58%),
+  linear-gradient(160deg,#0C2846 0%,#08192D 58%,#050F1D 100%)}
+.pane{position:absolute;right:-8%;top:-14%;width:54%;height:132%;transform:rotate(6.5deg);
+  background:linear-gradient(100deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.02) 42%,rgba(255,255,255,.13) 100%);
+  border-left:1px solid rgb(255 255 255 / .26);border-right:1px solid rgb(255 255 255 / .07)}
+.pane--2{right:13%;top:-8%;width:16%;height:120%;transform:rotate(9deg);opacity:.55}
+.hair{position:absolute;left:0;right:0;top:64%;height:1px;background:linear-gradient(var(--light),
+  rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0))}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(7,22,40,.72) 0%,rgba(7,22,40,.30) 38%,rgba(7,22,40,.86) 100%)}
+.hero__in{width:min(100% - 2*var(--gutter),var(--wrap));margin-inline:auto}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:var(--fs-13);
+  letter-spacing:.14em;text-transform:uppercase;color:rgb(255 255 255 / .72);margin-bottom:22px}
+.kicker::before{content:"";width:34px;height:1px;background:linear-gradient(var(--light),transparent,rgba(255,255,255,.8),transparent)}
+.hero h1{max-width:16ch;margin-bottom:22px}
+.hero p{max-width:46ch;color:rgb(255 255 255 / .84);font-size:var(--fs-18);line-height:1.5}
+.hero__act{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:clamp(36px,5vw,56px);
+  background:rgb(255 255 255 / .14)}
+.strip div{background:rgb(7 22 40 / .55);padding:16px 18px}
+.strip b{display:block;font-size:var(--fs-18);font-weight:500;letter-spacing:-.01em}
+.strip span{font-size:var(--fs-13);color:var(--silver)}
+
+/* seções */
+section{padding-block:var(--section)}
+.s-paper{background:var(--paper);color:var(--ink)}
+.s-paper .mono{color:var(--muted)}
+.s-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.s-head p{color:var(--silver);max-width:44ch}
+.s-paper .s-head p{color:var(--muted)}
+
+/* manifesto com fotos assimétricas */
+.man{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(16px,3vw,32px);align-items:start}
+.man figure{margin:0;position:relative;overflow:hidden;background:
+  radial-gradient(120% 90% at 80% 0%,rgba(159,196,232,.16),transparent 60%),
+  linear-gradient(155deg,#0D2A48,#061527)}
+.panel__bar{position:absolute;left:14%;top:-10%;width:26%;height:130%;transform:rotate(7deg);
+  background:linear-gradient(100deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 45%,rgba(255,255,255,.14));
+  border-left:1px solid rgb(255 255 255 / .22)}
+.panel__bar--2{left:auto;right:12%;width:14%;transform:rotate(9deg);opacity:.65}
+.panel__glow{position:absolute;inset:0;background:radial-gradient(70% 50% at 20% 100%,rgba(159,196,232,.14),transparent 70%)}
+.panel--alt{background:radial-gradient(120% 90% at 20% 10%,rgba(159,196,232,.14),transparent 60%),linear-gradient(200deg,#0D2A48,#061527)}
+.man img{width:100%;height:100%;object-fit:cover;filter:saturate(.98) contrast(1.05)}
+.man figure:first-child{aspect-ratio:4/5}
+.man figure:last-child{aspect-ratio:4/3;margin-top:clamp(32px,6vw,96px)}
+.man figcaption{position:absolute;left:0;bottom:0;right:0;padding:14px 16px;font-size:var(--fs-13);
+  color:rgb(255 255 255 / .82);background:linear-gradient(transparent,rgba(7,22,40,.85))}
+.man__txt{display:grid;gap:20px;align-content:start}
+.man__txt p{color:var(--silver);max-width:42ch}
+.man__txt .big{font-size:var(--fs-28);color:#fff;letter-spacing:-.02em;line-height:1.25;font-weight:400}
+
+/* sistemas: lista editorial, não grade de cards */
+.sys{border-top:1px solid rgb(255 255 255 / .12)}
+.sys a{display:grid;grid-template-columns:64px 1fr 1.2fr auto;gap:clamp(12px,2vw,32px);
+  align-items:center;padding:22px 4px;text-decoration:none;border-bottom:1px solid rgb(255 255 255 / .12);
+  transition:background .2s,padding .2s}
+.sys a:hover{background:rgb(255 255 255 / .04);padding-left:12px}
+.sys .n{font-family:"JetBrains Mono",monospace;font-size:var(--fs-13);color:var(--silver)}
+.sys h3{font-weight:500}
+.sys p{font-size:var(--fs-15);color:var(--silver);max-width:52ch}
+.sys .arw{color:var(--silver);font-size:var(--fs-18)}
+.s-paper .sys{border-color:var(--line)}
+.s-paper .sys a{border-color:var(--line)}
+.s-paper .sys a:hover{background:rgba(15,28,43,.03)}
+.s-paper .sys .n,.s-paper .sys p,.s-paper .sys .arw{color:var(--muted)}
+
+/* obra */
+.obra{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(20px,4vw,48px);align-items:start}
+.obra__ph{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--navy-deep);max-width:520px}
+.obra__ph img{filter:saturate(.92) contrast(1.02) brightness(.95)}
+.obra{grid-template-columns:minmax(0,520px) 1fr}
+.obra__ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.98) contrast(1.06)}
+.obra__ph .tag{position:absolute;top:16px;left:16px;padding:8px 12px;font-size:var(--fs-13);
+  color:#fff;background:rgb(7 22 40 / .55);border:1px solid rgb(255 255 255 / .18);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+dl.spec{margin:0;display:grid;gap:0}
+dl.spec div{display:grid;grid-template-columns:1fr auto;gap:16px;padding:14px 0;border-top:1px solid rgb(255 255 255 / .12)}
+dl.spec dt{font-size:var(--fs-13);letter-spacing:.06em;text-transform:uppercase;color:var(--silver)}
+dl.spec dd{margin:0;font-size:var(--fs-16);text-align:right}
+.s-paper dl.spec div{border-color:var(--line)}
+.s-paper dl.spec dt{color:var(--muted)}
+
+/* acústica */
+.ac{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+.ac__num{font-size:clamp(56px,9vw,104px);line-height:1;letter-spacing:-.04em;font-weight:500}
+.ac__num small{font-size:var(--fs-18);letter-spacing:0;color:var(--silver);display:block;margin-top:10px}
+.bars{display:grid;gap:18px}
+.bar__row{display:grid;gap:8px}
+.bar__row span{display:flex;justify-content:space-between;font-size:var(--fs-13);color:var(--silver)}
+.bar__track{height:10px;background:rgb(255 255 255 / .08);position:relative;overflow:hidden}
+.bar__fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,.85))}
+.bar__fill--mk{background:linear-gradient(90deg,rgba(159,196,232,.5),#9FC4E8)}
+
+/* orçamento */
+.quote{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(24px,5vw,64px);align-items:start}
+.steps{display:grid;gap:24px}
+.step{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.step i{width:28px;height:28px;border:1px solid rgb(255 255 255 / .3);display:grid;place-items:center;
+  font-style:normal;font-size:var(--fs-13);font-family:"JetBrains Mono",monospace;color:var(--silver)}
+.step h3{font-size:var(--fs-16);margin-bottom:4px}
+.step p{font-size:var(--fs-15);color:var(--silver)}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:var(--fs-13);letter-spacing:.06em;text-transform:uppercase;color:var(--silver)}
+input,select,textarea{font:inherit;font-size:var(--fs-16);color:#fff;background:rgb(255 255 255 / .06);
+  border:1px solid rgb(255 255 255 / .18);border-radius:2px;padding:12px 14px;min-height:48px;
+  transition:border-color .2s,background .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:rgb(255 255 255 / .55);background:rgb(255 255 255 / .1)}
+textarea{min-height:96px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .btn{margin-top:6px}
+.hint{font-size:var(--fs-13);color:var(--silver)}
+
+/* rodapé */
+footer{padding-block:clamp(40px,6vw,72px);background:var(--navy-deep)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;align-items:start}
+.foot p,.foot a{color:var(--silver);font-size:var(--fs-15);text-decoration:none}
+.foot a:hover{color:#fff}
+.foot h3{font-size:var(--fs-13);letter-spacing:.12em;text-transform:uppercase;color:rgb(255 255 255 / .55);
+  margin-bottom:14px;font-weight:400}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.legal{margin-top:40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:var(--fs-13);color:rgb(255 255 255 / .45)}
+
+@media (max-width:900px){
+  nav{display:none}
+  .s-head,.man,.obra,.ac,.quote,.foot{grid-template-columns:1fr}
+  .man figure:last-child{margin-top:0}
+  .sys a{grid-template-columns:40px 1fr;row-gap:6px}
+  .sys p{grid-column:1/-1}
+  .sys .arw{display:none}
+  .strip{grid-template-columns:1fr}
+  .obra__ph{aspect-ratio:4/3}
+}
+@media (max-width:560px){
+  .row2{grid-template-columns:1fr}
+  .hero{min-height:78svh}
+  .hero h1{max-width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="MK Consultoria"><svg class="mk" viewBox="78 86 308 144" role="img" aria-label="MK Consultoria"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F4F6"/><stop offset=".55" stop-color="#A9AEB6"/><stop offset="1" stop-color="#7A7F88"/></linearGradient></defs><polygon fill="#fff" points="82,90 117.5,90 173,156 230,90 265,90 265,226 232,226 232,137 173,201 114.5,137 114.5,226 82,226"/><polygon fill="url(#kg)" points="334,91 381,91 318,157 381,226 334,226 274,157"/></svg><span class="brandtx"><b>MK Consultoria</b><span>Esquadrias de alumínio</span></span></a>
+    <nav aria-label="Seções">
+      <a href="#sistemas">Sistemas</a>
+      <a href="#obra">Obra</a>
+      <a href="#acustica">Acústica</a>
+      <a href="#orcamento">Orçamento</a>
+    </nav>
+    <a class="btn btn--solid" href="#orcamento">Pedir orçamento</a>
+  </div>
+  <hr class="edge">
+</header>
+
+<main id="main">
+<div id="top"></div>
+
+<section class="hero" aria-labelledby="h1">
+  <div class="mat" aria-hidden="true"><span class="pane"></span><span class="pane pane--2"></span><span class="hair"></span></div>
+  <div class="hero__in">
+    <span class="kicker">Alumínio e vidro sob medida</span>
+    <h1 id="h1">Vidro que trabalha.<br>Alumínio que aguenta.</h1>
+    <p>Projetamos, medimos e instalamos esquadrias para vãos que não aceitam solução de prateleira. Cada peça sai do desenho, não do catálogo.</p>
+    <div class="hero__act">
+      <a class="btn btn--solid" href="#orcamento">Enviar medidas</a>
+      <a class="btn" href="#sistemas">Ver sistemas</a>
+    </div>
+    <div class="strip">
+      <div><b>7 sistemas</b><span>de correr a pele de vidro</span></div>
+      <div><b>−12,9 dB</b><span>redução medida em ensaio</span></div>
+      <div><b>Sob medida</b><span>medição no local, sem gabarito</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s-paper" aria-labelledby="h2-man">
+  <div class="wrap">
+    <div class="s-head">
+      <div>
+        <span class="mono">01 — O QUE FAZEMOS</span>
+        <h2 id="h2-man" style="margin-top:14px">A esquadria é o que separa<br>o dentro do fora.</h2>
+      </div>
+      <p>Um vão mal resolvido aparece em três lugares: no barulho, na conta de luz e no dia em que a folha não fecha mais. Trabalhamos para que ele não apareça em nenhum.</p>
+    </div>
+    <div class="man">
+      <figure class="panel">
+        <span class="panel__bar"></span><span class="panel__bar panel__bar--2"></span><span class="panel__glow"></span>
+        <figcaption>Perfil e puxador — alumínio escovado, aresta viva</figcaption>
+      </figure>
+      <div class="man__txt">
+        <p class="big">Medição no local, desenho técnico e instalação com a mesma equipe. Sem terceirizar a parte que dá errado.</p>
+        <p>O alumínio define o movimento: o quanto a folha corre, o quanto pesa, quanto tempo a borracha dura. O vidro define o resto — o que passa de luz, o que fica do lado de fora.</p>
+        <p>Por isso o orçamento começa pelas medidas e pelo uso do vão, não pelo metro quadrado.</p>
+        <a class="btn" href="#orcamento" style="justify-self:start">Começar pelas medidas</a>
+      </div>
+      <figure class="panel panel--alt" style="grid-column:2">
+        <span class="panel__bar"></span><span class="panel__bar panel__bar--2"></span><span class="panel__glow"></span>
+        <figcaption>Linha de correr — vão completo, sem guia aparente</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="sistemas" aria-labelledby="h2-sys">
+  <div class="wrap">
+    <div class="s-head">
+      <div>
+        <span class="mono">02 — SISTEMAS</span>
+        <h2 id="h2-sys" style="margin-top:14px">Sete formas de resolver<br>um vão.</h2>
+      </div>
+      <p>Cada sistema existe para um problema: vão largo, pouca parede, exigência acústica, altura total. Escolher errado custa mais que o material.</p>
+    </div>
+    <div class="sys">
+      <a href="#orcamento"><span class="n">01</span><h3>Correr</h3><p>Folhas deslizantes, vão largo, sem ocupar espaço de giro. A solução mais pedida em sacada e varanda.</p><span class="arw">→</span></a>
+      <a href="#orcamento"><span class="n">02</span><h3>Maximar</h3><p>Folhas que giram para fora e articulam. Ventilação com o vidro fora do caminho da chuva.</p><span class="arw">→</span></a>
+      <a href="#orcamento"><span class="n">03</span><h3>Pivotante</h3><p>Eixo único, folha grande, abertura total. Para quem quer o vão livre e aceita o peso.</p><span class="arw">→</span></a>
+      <a href="#orcamento"><span class="n">04</span><h3>Pele de vidro</h3><p>Estrutura mínima aparente, vidro laminado. Fachada sem interrupção visual.</p><span class="arw">→</span></a>
+      <a href="#orcamento"><span class="n">05</span><h3>Guarda-corpo</h3><p>Vidro laminado com fixação pontual ou perfil embutido, dentro da norma de altura.</p><span class="arw">→</span></a>
+      <a href="#orcamento"><span class="n">06</span><h3>Box e divisória</h3><p>Vidro temperado, ferragem discreta, vedação que não acumula água.</p><span class="arw">→</span></a>
+      <a href="#orcamento"><span class="n">07</span><h3>Acústico</h3><p>Perfil com dupla borracha e vidro laminado-acústico. É o sistema que resolve rua movimentada.</p><span class="arw">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="obra" class="s-paper" aria-labelledby="h2-obra">
+  <div class="wrap">
+    <div class="s-head">
+      <div>
+        <span class="mono">03 — OBRA</span>
+        <h2 id="h2-obra" style="margin-top:14px">O que muda quando<br>a medida está certa.</h2>
+      </div>
+      <p>Uma obra por vez no site, com ficha. Foto solta não diz nada sobre o que foi resolvido.</p>
+    </div>
+    <div class="obra">
+      <div class="obra__ph">
+        <img src="img/v9/real/57-full-1280.webp" width="1280" height="960" alt="Vão de varanda fechado com esquadria de correr, vista interna com mobiliário" loading="lazy">
+        <span class="tag">Registro de obra · varanda · correr</span>
+      </div>
+      <div>
+        <dl class="spec">
+          <div><dt>Sistema</dt><dd>Correr, 4 folhas</dd></div>
+          <div><dt>Vão</dt><dd>3,60 × 2,40 m</dd></div>
+          <div><dt>Vidro</dt><dd>Laminado 8 mm</dd></div>
+          <div><dt>Acabamento</dt><dd>Alumínio escovado</dd></div>
+          <div><dt>Prazo</dt><dd>18 dias entre medida e instalação</dd></div>
+        </dl>
+        <p style="margin-top:22px;color:var(--muted);font-size:var(--fs-15)">O vão tinha desnível de 9 mm no piso. Resolvido com perfil de base usinado, sem soleira aparente e sem cortar a folha.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="acustica" aria-labelledby="h2-ac">
+  <div class="wrap">
+    <div class="s-head">
+      <div>
+        <span class="mono">04 — ACÚSTICA</span>
+        <h2 id="h2-ac" style="margin-top:14px">Barulho de rua<br>não é destino.</h2>
+      </div>
+      <p>Ensaio comparativo entre esquadria comum e o sistema acústico, mesma abertura, mesma fonte.</p>
+    </div>
+    <div class="ac">
+      <div>
+        <div class="ac__num">−12,9 dB<small>redução medida no ensaio comparativo</small></div>
+        <p style="margin-top:22px;color:var(--silver);max-width:40ch">A diferença entre ouvir a rua e ouvir o silêncio está na borracha dupla, no vidro laminado e na folha que fecha sem folga.</p>
+      </div>
+      <div class="bars" role="img" aria-label="Gráfico comparativo: esquadria comum reduz 18 decibéis, sistema acústico reduz 31 decibéis">
+        <div class="bar__row">
+          <span><b>Esquadria comum</b><b>−18 dB</b></span>
+          <div class="bar__track"><div class="bar__fill" style="width:58%"></div></div>
+        </div>
+        <div class="bar__row">
+          <span><b>Sistema MK acústico</b><b>−31 dB</b></span>
+          <div class="bar__track"><div class="bar__fill bar__fill--mk" style="width:100%"></div></div>
+        </div>
+        <p class="hint">Quanto maior a barra, mais o ruído de fora fica de fora.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="orcamento" class="s-paper" aria-labelledby="h2-orc">
+  <div class="wrap">
+    <div class="s-head">
+      <div>
+        <span class="mono">05 — ORÇAMENTO</span>
+        <h2 id="h2-orc" style="margin-top:14px">Três informações<br>e a gente responde.</h2>
+      </div>
+      <p>Não precisa de projeto pronto. Com o tipo de vão, a medida aproximada e um contato, o orçamento sai fechado.</p>
+    </div>
+    <div class="quote">
+      <div class="steps">
+        <div class="step"><i>1</i><div><h3>O que você quer resolver</h3><p>Varanda, janela, box, fachada ou guarda-corpo.</p></div></div>
+        <div class="step"><i>2</i><div><h3>A medida, mesmo aproximada</h3><p>Largura e altura do vão. Se não souber, mande uma foto com uma referência de tamanho.</p></div></div>
+        <div class="step"><i>3</i><div><h3>Como te chamamos</h3><p>Nome, telefone e o bairro da obra. Respondemos no mesmo dia útil.</p></div></div>
+      </div>
+      <form id="f" novalidate>
+        <div class="row2">
+          <label>O que é
+            <select name="tipo" required>
+              <option value="">Selecione</option>
+              <option>Varanda / sacada</option>
+              <option>Janela</option>
+              <option>Porta de correr</option>
+              <option>Box / divisória</option>
+              <option>Fachada / pele de vidro</option>
+              <option>Guarda-corpo</option>
+              <option>Outro</option>
+            </select>
+          </label>
+          <label>Sistema (se souber)
+            <select name="sistema">
+              <option>Não sei — me ajudem</option>
+              <option>Correr</option><option>Maximar</option><option>Pivotante</option>
+              <option>Pele de vidro</option><option>Guarda-corpo</option>
+              <option>Box / divisória</option><option>Acústico</option>
+            </select>
+          </label>
+        </div>
+        <div class="row2">
+          <label>Largura (m)<input name="larg" inputmode="decimal" placeholder="3,60" required></label>
+          <label>Altura (m)<input name="alt" inputmode="decimal" placeholder="2,40" required></label>
+        </div>
+        <div class="row2">
+          <label>Seu nome<input name="nome" autocomplete="name" required></label>
+          <label>WhatsApp<input name="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" required></label>
+        </div>
+        <label>Bairro / cidade da obra<input name="local" placeholder="Vila Madalena, São Paulo" required></label>
+        <label>Algo mais?<textarea name="obs" placeholder="Ex.: piso com desnível, precisa de acústica, prazo curto."></textarea></label>
+        <button class="btn btn--solid" type="submit">Enviar pedido no WhatsApp</button>
+        <p class="hint" id="ok" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <hr class="edge" style="margin-bottom:40px">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top" style="margin-bottom:16px"><svg class="mk" viewBox="78 86 308 144" role="img" aria-label="MK Consultoria"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F4F6"/><stop offset=".55" stop-color="#A9AEB6"/><stop offset="1" stop-color="#7A7F88"/></linearGradient></defs><polygon fill="#fff" points="82,90 117.5,90 173,156 230,90 265,90 265,226 232,226 232,137 173,201 114.5,137 114.5,226 82,226"/><polygon fill="url(#kg)" points="334,91 381,91 318,157 381,226 334,226 274,157"/></svg><span class="brandtx"><b>MK Consultoria</b><span>Esquadrias de alumínio</span></span></a>
+        <p style="max-width:34ch">Esquadrias de alumínio e vidro sob medida. Medição, projeto, fabricação e instalação.</p>
+      </div>
+      <div>
+        <h3>Sistemas</h3>
+        <ul>
+          <li><a href="#sistemas">Correr</a></li>
+          <li><a href="#sistemas">Maximar</a></li>
+          <li><a href="#sistemas">Pele de vidro</a></li>
+          <li><a href="#sistemas">Acústico</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          <li><a href="#orcamento">Pedir orçamento</a></li>
+          <li><a href="#acustica">Ensaio acústico</a></li>
+          <li><a href="#obra">Obra em destaque</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>MK Consultoria — esquadrias de alumínio e vidro</span>
+      <span>Atendimento em São Paulo e região</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var f = document.getElementById('f');
+  var ok = document.getElementById('ok');
+  var tel = '5511999999999'; // número comercial da MK
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var bad = null;
+    Array.prototype.forEach.call(f.querySelectorAll('[required]'), function(el){
+      if(!el.value.trim() && !bad){ bad = el; }
+    });
+    if(bad){ bad.focus(); bad.style.borderColor = '#E8A0A0'; return; }
+    var d = new FormData(f), g = function(k){ return (d.get(k)||'').trim(); };
+    var msg = 'Orçamento — MK Esquadrias\n'
+      + 'Tipo: ' + g('tipo') + '\n'
+      + 'Sistema: ' + g('sistema') + '\n'
+      + 'Vão: ' + g('larg') + ' × ' + g('alt') + ' m\n'
+      + 'Nome: ' + g('nome') + '\n'
+      + 'WhatsApp: ' + g('tel') + '\n'
+      + 'Local: ' + g('local') + '\n'
+      + (g('obs') ? 'Obs.: ' + g('obs') + '\n' : '');
+    ok.hidden = false;
+    ok.textContent = 'Abrindo o WhatsApp com o pedido pronto…';
+    window.open('https://wa.me/' + tel + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+  });
+})();
+</script>
+</body>
+</html>

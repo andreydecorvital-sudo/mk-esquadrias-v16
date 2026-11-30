@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MK Esquadrias — alumínio e vidro sob medida</title>
+<title>MK Consultoria — esquadrias de alumínio e vidro</title>
 <meta name="description" content="Esquadrias de alumínio e vidro sob medida: linhas de correr, maximar, pele de vidro e soluções acústicas. Projeto, medição e instalação.">
-<meta property="og:title" content="MK Esquadrias — alumínio e vidro sob medida">
+<meta property="og:title" content="MK Consultoria — esquadrias de alumínio e vidro">
 <meta property="og:image" content="img/v9/real/65-wide-1280.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,11 +48,11 @@ header{position:sticky;top:0;z-index:50;background:rgb(10 31 55 / .82);
   backdrop-filter:blur(12px) saturate(1.05);-webkit-backdrop-filter:blur(12px) saturate(1.05)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand b{font-weight:600;letter-spacing:.16em;font-size:var(--fs-15);text-transform:uppercase}
-.brand i{display:block;width:26px;height:26px;border:1px solid rgb(255 255 255 / .45);
-  position:relative;transform:rotate(45deg)}
-.brand i::after{content:"";position:absolute;inset:5px;background:linear-gradient(var(--light),
-  rgba(255,255,255,.05),rgba(255,255,255,.55),rgba(255,255,255,.05))}
+.mk{height:30px;width:auto;display:block;flex:none}
+.brandtx{display:grid;gap:3px;line-height:1}
+.brandtx b{font-weight:500;font-size:14px;letter-spacing:.02em}
+.brandtx span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--silver)}
+@media (max-width:560px){.brandtx span{display:none}.mk{height:26px}}
 nav{display:flex;gap:28px}
 nav a{font-size:var(--fs-15);color:rgb(255 255 255 / .78);text-decoration:none;padding:6px 0;
   border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
@@ -71,8 +71,15 @@ nav a:hover,nav a:focus-visible{color:#fff;border-color:rgb(255 255 255 / .5)}
 /* hero */
 .hero{position:relative;min-height:min(88svh,760px);display:flex;align-items:flex-end;
   padding-bottom:clamp(40px,6vw,72px);isolation:isolate;overflow:hidden}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;
-  filter:saturate(.98) contrast(1.06) brightness(.78)}
+.mat{position:absolute;inset:0;z-index:-2;background:
+  radial-gradient(120% 90% at 88% 6%,rgba(159,196,232,.20),rgba(159,196,232,0) 58%),
+  linear-gradient(160deg,#0C2846 0%,#08192D 58%,#050F1D 100%)}
+.pane{position:absolute;right:-8%;top:-14%;width:54%;height:132%;transform:rotate(6.5deg);
+  background:linear-gradient(100deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.02) 42%,rgba(255,255,255,.13) 100%);
+  border-left:1px solid rgb(255 255 255 / .26);border-right:1px solid rgb(255 255 255 / .07)}
+.pane--2{right:13%;top:-8%;width:16%;height:120%;transform:rotate(9deg);opacity:.55}
+.hair{position:absolute;left:0;right:0;top:64%;height:1px;background:linear-gradient(var(--light),
+  rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0))}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(180deg,rgba(7,22,40,.72) 0%,rgba(7,22,40,.30) 38%,rgba(7,22,40,.86) 100%)}
 .hero__in{width:min(100% - 2*var(--gutter),var(--wrap));margin-inline:auto}
@@ -98,7 +105,15 @@ section{padding-block:var(--section)}
 
 /* manifesto com fotos assimétricas */
 .man{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(16px,3vw,32px);align-items:start}
-.man figure{margin:0;position:relative;overflow:hidden;background:var(--navy-deep)}
+.man figure{margin:0;position:relative;overflow:hidden;background:
+  radial-gradient(120% 90% at 80% 0%,rgba(159,196,232,.16),transparent 60%),
+  linear-gradient(155deg,#0D2A48,#061527)}
+.panel__bar{position:absolute;left:14%;top:-10%;width:26%;height:130%;transform:rotate(7deg);
+  background:linear-gradient(100deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 45%,rgba(255,255,255,.14));
+  border-left:1px solid rgb(255 255 255 / .22)}
+.panel__bar--2{left:auto;right:12%;width:14%;transform:rotate(9deg);opacity:.65}
+.panel__glow{position:absolute;inset:0;background:radial-gradient(70% 50% at 20% 100%,rgba(159,196,232,.14),transparent 70%)}
+.panel--alt{background:radial-gradient(120% 90% at 20% 10%,rgba(159,196,232,.14),transparent 60%),linear-gradient(200deg,#0D2A48,#061527)}
 .man img{width:100%;height:100%;object-fit:cover;filter:saturate(.98) contrast(1.05)}
 .man figure:first-child{aspect-ratio:4/5}
 .man figure:last-child{aspect-ratio:4/3;margin-top:clamp(32px,6vw,96px)}
@@ -125,7 +140,9 @@ section{padding-block:var(--section)}
 
 /* obra */
 .obra{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(20px,4vw,48px);align-items:start}
-.obra__ph{position:relative;overflow:hidden;aspect-ratio:16/10;background:var(--navy-deep)}
+.obra__ph{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--navy-deep);max-width:520px}
+.obra__ph img{filter:saturate(.92) contrast(1.02) brightness(.95)}
+.obra{grid-template-columns:minmax(0,520px) 1fr}
 .obra__ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.98) contrast(1.06)}
 .obra__ph .tag{position:absolute;top:16px;left:16px;padding:8px 12px;font-size:var(--fs-13);
   color:#fff;background:rgb(7 22 40 / .55);border:1px solid rgb(255 255 255 / .18);
@@ -201,7 +218,7 @@ footer{padding-block:clamp(40px,6vw,72px);background:var(--navy-deep)}
 
 <header>
   <div class="wrap bar">
-    <a class="brand" href="#top" aria-label="MK Esquadrias"><i aria-hidden="true"></i><b>MK Esquadrias</b></a>
+    <a class="brand" href="#top" aria-label="MK Consultoria"><svg class="mk" viewBox="78 86 308 144" role="img" aria-label="MK Consultoria"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F4F6"/><stop offset=".55" stop-color="#A9AEB6"/><stop offset="1" stop-color="#7A7F88"/></linearGradient></defs><polygon fill="#fff" points="82,90 117.5,90 173,156 230,90 265,90 265,226 232,226 232,137 173,201 114.5,137 114.5,226 82,226"/><polygon fill="url(#kg)" points="334,91 381,91 318,157 381,226 334,226 274,157"/></svg><span class="brandtx"><b>MK Consultoria</b><span>Esquadrias de alumínio</span></span></a>
     <nav aria-label="Seções">
       <a href="#sistemas">Sistemas</a>
       <a href="#obra">Obra</a>
@@ -217,7 +234,7 @@ footer{padding-block:clamp(40px,6vw,72px);background:var(--navy-deep)}
 <div id="top"></div>
 
 <section class="hero" aria-labelledby="h1">
-  <img src="img/v9/real/65-wide-1280.webp" width="1280" height="720" alt="Sala com esquadria de alumínio e vidro de piso a teto, luz natural entrando de lado" fetchpriority="high">
+  <div class="mat" aria-hidden="true"><span class="pane"></span><span class="pane pane--2"></span><span class="hair"></span></div>
   <div class="hero__in">
     <span class="kicker">Alumínio e vidro sob medida</span>
     <h1 id="h1">Vidro que trabalha.<br>Alumínio que aguenta.</h1>
@@ -244,8 +261,8 @@ footer{padding-block:clamp(40px,6vw,72px);background:var(--navy-deep)}
       <p>Um vão mal resolvido aparece em três lugares: no barulho, na conta de luz e no dia em que a folha não fecha mais. Trabalhamos para que ele não apareça em nenhum.</p>
     </div>
     <div class="man">
-      <figure>
-        <img src="img/v9/real/36-tall-640.webp" width="640" height="800" alt="Detalhe de perfil de alumínio escovado junto ao vidro, contraluz marcando a aresta" loading="lazy">
+      <figure class="panel">
+        <span class="panel__bar"></span><span class="panel__bar panel__bar--2"></span><span class="panel__glow"></span>
         <figcaption>Perfil e puxador — alumínio escovado, aresta viva</figcaption>
       </figure>
       <div class="man__txt">
@@ -254,8 +271,8 @@ footer{padding-block:clamp(40px,6vw,72px);background:var(--navy-deep)}
         <p>Por isso o orçamento começa pelas medidas e pelo uso do vão, não pelo metro quadrado.</p>
         <a class="btn" href="#orcamento" style="justify-self:start">Começar pelas medidas</a>
       </div>
-      <figure style="grid-column:2">
-        <img src="img/v9/real/24-full-1280.webp" width="1280" height="960" alt="Esquadria de correr instalada em ambiente interno, vista do vão completo" loading="lazy">
+      <figure class="panel panel--alt" style="grid-column:2">
+        <span class="panel__bar"></span><span class="panel__bar panel__bar--2"></span><span class="panel__glow"></span>
         <figcaption>Linha de correr — vão completo, sem guia aparente</figcaption>
       </figure>
     </div>
@@ -295,7 +312,7 @@ footer{padding-block:clamp(40px,6vw,72px);background:var(--navy-deep)}
     <div class="obra">
       <div class="obra__ph">
         <img src="img/v9/real/57-full-1280.webp" width="1280" height="960" alt="Vão de varanda fechado com esquadria de correr, vista interna com mobiliário" loading="lazy">
-        <span class="tag">Varanda · correr · 4 folhas</span>
+        <span class="tag">Registro de obra · varanda · correr</span>
       </div>
       <div>
         <dl class="spec">
@@ -401,7 +418,7 @@ footer{padding-block:clamp(40px,6vw,72px);background:var(--navy-deep)}
     <hr class="edge" style="margin-bottom:40px">
     <div class="foot">
       <div>
-        <a class="brand" href="#top" style="margin-bottom:16px"><i aria-hidden="true"></i><b>MK Esquadrias</b></a>
+        <a class="brand" href="#top" style="margin-bottom:16px"><svg class="mk" viewBox="78 86 308 144" role="img" aria-label="MK Consultoria"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F4F6"/><stop offset=".55" stop-color="#A9AEB6"/><stop offset="1" stop-color="#7A7F88"/></linearGradient></defs><polygon fill="#fff" points="82,90 117.5,90 173,156 230,90 265,90 265,226 232,226 232,137 173,201 114.5,137 114.5,226 82,226"/><polygon fill="url(#kg)" points="334,91 381,91 318,157 381,226 334,226 274,157"/></svg><span class="brandtx"><b>MK Consultoria</b><span>Esquadrias de alumínio</span></span></a>
         <p style="max-width:34ch">Esquadrias de alumínio e vidro sob medida. Medição, projeto, fabricação e instalação.</p>
       </div>
       <div>
@@ -423,7 +440,7 @@ footer{padding-block:clamp(40px,6vw,72px);background:var(--navy-deep)}
       </div>
     </div>
     <div class="legal">
-      <span>MK Esquadrias — alumínio e vidro sob medida</span>
+      <span>MK Consultoria — esquadrias de alumínio e vidro</span>
       <span>Atendimento em São Paulo e região</span>
     </div>
   </div>
