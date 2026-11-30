@@ -71,6 +71,7 @@ nav a:hover,nav a:focus-visible{color:#fff;border-color:rgb(255 255 255 / .5)}
 /* hero */
 .hero{position:relative;min-height:min(88svh,760px);display:flex;align-items:flex-end;
   padding-bottom:clamp(40px,6vw,72px);isolation:isolate;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:saturate(.96) contrast(1.06) brightness(.72)}
 .mat{position:absolute;inset:0;z-index:-2;background:
   radial-gradient(120% 90% at 88% 6%,rgba(159,196,232,.20),rgba(159,196,232,0) 58%),
   linear-gradient(160deg,#0C2846 0%,#08192D 58%,#050F1D 100%)}
@@ -94,6 +95,18 @@ nav a:hover,nav a:focus-visible{color:#fff;border-color:rgb(255 255 255 / .5)}
 .strip div{background:rgb(7 22 40 / .55);padding:16px 18px}
 .strip b{display:block;font-size:var(--fs-18);font-weight:500;letter-spacing:-.01em}
 .strip span{font-size:var(--fs-13);color:var(--silver)}
+
+/* faixa de obras */
+.band{padding:0}
+.band__row{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:1px;background:rgb(255 255 255 / .14)}
+.band figure{margin:0;position:relative;overflow:hidden;background:var(--navy-deep);aspect-ratio:3/4}
+.band figure:first-child{aspect-ratio:16/9}
+.band figure:nth-child(3){display:none}
+.band img{width:100%;height:100%;object-fit:cover;filter:saturate(.95) contrast(1.05);transition:transform .6s ease}
+.band figure:hover img{transform:scale(1.03)}
+.band figcaption{position:absolute;left:0;right:0;bottom:0;padding:12px 14px;font-size:var(--fs-13);
+  color:rgb(255 255 255 / .9);background:linear-gradient(transparent,rgba(7,22,40,.9))}
+@media (max-width:900px){.band__row{grid-template-columns:1fr 1fr}.band figure,.band figure:first-child{aspect-ratio:4/3}}
 
 /* seções */
 section{padding-block:var(--section)}
@@ -141,6 +154,12 @@ section{padding-block:var(--section)}
 /* obra */
 .obra{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(20px,4vw,48px);align-items:start}
 .obra__ph{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--navy-deep);max-width:520px}
+.obra__ph--txt{aspect-ratio:auto;display:grid;gap:18px;align-content:start;padding:clamp(24px,3vw,36px);
+  background:radial-gradient(120% 90% at 80% 0%,rgba(15,28,43,.06),transparent 60%),#fff;
+  border:1px solid var(--line)}
+.obra__q{font-size:var(--fs-18);line-height:1.45;letter-spacing:-.01em;color:var(--ink);max-width:30ch}
+.obra__ph--txt .tag{position:static;justify-self:start;color:var(--muted);background:transparent;
+  border:1px solid var(--line);backdrop-filter:none}
 .obra__ph img{filter:saturate(.92) contrast(1.02) brightness(.95)}
 .obra{grid-template-columns:minmax(0,520px) 1fr}
 .obra__ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.98) contrast(1.06)}
@@ -234,7 +253,7 @@ footer{padding-block:clamp(40px,6vw,72px);background:var(--navy-deep)}
 <div id="top"></div>
 
 <section class="hero" aria-labelledby="h1">
-  <div class="mat" aria-hidden="true"><span class="pane"></span><span class="pane pane--2"></span><span class="hair"></span></div>
+  <img src="img/v9/real/36-full-1280.webp" width="1280" height="960" alt="Fachada com esquadrias de alumínio e ripas de madeira, obra concluída" fetchpriority="high">
   <div class="hero__in">
     <span class="kicker">Alumínio e vidro sob medida</span>
     <h1 id="h1">Vidro que trabalha.<br>Alumínio que aguenta.</h1>
@@ -248,6 +267,14 @@ footer{padding-block:clamp(40px,6vw,72px);background:var(--navy-deep)}
       <div><b>−12,9 dB</b><span>redução medida em ensaio</span></div>
       <div><b>Sob medida</b><span>medição no local, sem gabarito</span></div>
     </div>
+  </div>
+</section>
+
+<section class="band" aria-label="Obras executadas">
+  <div class="band__row">
+    <figure><img src="img/v9/real/65-wide-1280.webp" width="1280" height="800" alt="Esquadria de correr em varanda, vista interna" loading="lazy"><figcaption>Varanda · correr 4 folhas</figcaption></figure>
+    <figure><img src="img/v9/real/24-full-1280.webp" width="1280" height="960" alt="Vão fechado com esquadria de alumínio e vidro" loading="lazy"><figcaption>Vão social · correr 3 folhas</figcaption></figure>
+
   </div>
 </section>
 
@@ -310,9 +337,10 @@ footer{padding-block:clamp(40px,6vw,72px);background:var(--navy-deep)}
       <p>Uma obra por vez no site, com ficha. Foto solta não diz nada sobre o que foi resolvido.</p>
     </div>
     <div class="obra">
-      <div class="obra__ph">
-        <img src="img/v9/real/57-full-1280.webp" width="1280" height="960" alt="Vão de varanda fechado com esquadria de correr, vista interna com mobiliário" loading="lazy">
-        <span class="tag">Registro de obra · varanda · correr</span>
+      <div class="obra__ph obra__ph--txt">
+        <p class="mono">CASO · VARANDA 3,60 × 2,40 m</p>
+        <p class="obra__q">“O vão tinha desnível de 9 mm no piso. Resolvido com perfil de base usinado, sem soleira aparente e sem cortar a folha.”</p>
+        <span class="tag">Executado em 18 dias</span>
       </div>
       <div>
         <dl class="spec">
